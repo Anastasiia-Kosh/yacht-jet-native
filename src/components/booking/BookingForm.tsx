@@ -197,11 +197,19 @@ export default function BookingForm({
         control={control}
         name="departureDate"
         render={({ field: { onChange, value } }) => (
-          <BookingCalendar
-            value={value}
-            onChange={onChange}
-            duration={duration}
-          />
+          <View>
+            <BookingCalendar
+              value={value}
+              onChange={onChange}
+              duration={duration}
+            />
+
+            {errors.departureDate && (
+              <Text style={styles.errorMessage}>
+                {errors.departureDate.message}
+              </Text>
+            )}
+          </View>
         )}
       />
 
