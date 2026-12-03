@@ -29,6 +29,7 @@ export default function Index() {
           and find the perfect yacht for your journey with
         </Text>
         <Text style={styles.subtitleLogo}>YachtJet</Text>
+
         <Link href="/trips" asChild>
           <Pressable style={styles.button}>
             <Text style={styles.buttonText}>Explore Trips</Text>

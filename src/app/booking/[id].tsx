@@ -17,6 +17,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast from "react-native-toast-message";
 import EmptyState from "../../components/common/EmptyState";
 
 export default function Booking() {
@@ -39,24 +40,32 @@ export default function Booking() {
     );
   }
 
-  const handleBooking = (data: BookingFormData) => {
-    setFirstName(data.firstName);
-    const returnDate = new Date(`${data.departureDate}T12:00:00`);
-    returnDate.setDate(returnDate.getDate() + trip.duration - 1);
-    const newBooking: NewBooking = {
-      trip: {
-        id: trip.id,
-        title: trip.title,
-        location: trip.location,
-        price: trip.price,
-        duration: trip.duration,
-        yachtType: trip.yachtType,
-      },
-      customer: data,
-      returnDate: returnDate.toISOString().split("T")[0],
-    };
-    addBooking(newBooking);
-    setIsModalVisible(true);
+  const handleBooking = async (data: BookingFormData) => {
+    try {
+      const returnDate = new Date(`${data.departureDate}T12:00:00`);
+      returnDate.setDate(returnDate.getDate() + trip.duration - 1);
+      const newBooking: NewBooking = {
+        trip: {
+          id: trip.id,
+          title: trip.title,
+          location: trip.location,
+          price: trip.price,
+          duration: trip.duration,
+          yachtType: trip.yachtType,
+        },
+        customer: data,
+        returnDate: returnDate.toISOString().split("T")[0],
+      };
+      await addBooking(newBooking);
+      setFirstName(data.firstName);
+      setIsModalVisible(true);
+    } catch (error) {
+      Toast.show({
+        type: "error",
+        text1: "Failed to save booking",
+        text2: "Please try again.",
+      });
+    }
   };
 
   const handleCloseModal = () => {

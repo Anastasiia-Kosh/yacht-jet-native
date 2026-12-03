@@ -12,6 +12,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast from "react-native-toast-message";
 
 export default function ProfileEdit() {
   const insets = useSafeAreaInsets();
@@ -26,7 +27,11 @@ export default function ProfileEdit() {
       await saveProfile(data);
       router.replace("/profile");
     } catch (error) {
-      console.warn("Failed to update profile:", error);
+      Toast.show({
+        type: "error",
+        text1: "Failed to update profile",
+        text2: "Please try again.",
+      });
     } finally {
       setIsSaving(false);
     }

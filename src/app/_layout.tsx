@@ -13,8 +13,10 @@ import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+import { StyleSheet, Text, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import Toast from "react-native-toast-message";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -55,6 +57,43 @@ export default function RootLayout() {
           </FavoritesProvider>
         </ProfileProvider>
       </SafeAreaProvider>
+      <Toast
+        config={{
+          error: ({ text1, text2 }) => (
+            <View style={styles.toastContainer}>
+              {text1 && <Text style={styles.toastTitle}>{text1}</Text>}
+              {text2 && <Text style={styles.toastMessage}>{text2}</Text>}
+            </View>
+          ),
+        }}
+      />
     </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({
+  toastContainer: {
+    width: "80%",
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderRadius: 8,
+    borderColor: "#102A43",
+    borderWidth: 1,
+    backgroundColor: "#FFFFFF",
+    alignItems: "center",
+  },
+
+  toastTitle: {
+    fontFamily: "LoraRegular",
+    fontSize: 16,
+    color: "#102A43",
+    alignItems: "center",
+  },
+
+  toastMessage: {
+    fontFamily: "LoraRegular",
+    fontSize: 14,
+    color: "#486581",
+    alignItems: "center",
+  },
+});

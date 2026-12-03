@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { Link } from "expo-router";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 
 type BookingSuccessModalProps = {
@@ -32,10 +33,11 @@ export default function BookingSuccessModal({
           <Text style={styles.description}>
             Your booking request "{tripTitle}" has been received.
           </Text>
-
-          <Pressable style={styles.button} onPress={onClose}>
-            <Text style={styles.buttonText}>Got it</Text>
-          </Pressable>
+          <Link href="/my-bookings" asChild>
+            <Pressable style={styles.button} onPress={onClose}>
+              <Text style={styles.buttonText}>Got it</Text>
+            </Pressable>
+          </Link>
         </View>
       </View>
     </Modal>

@@ -15,8 +15,8 @@ import type { Booking, NewBooking } from "@/types/booking";
 type BookingContextType = {
   bookings: Booking[];
   isLoaded: boolean;
-  addBooking: (data: NewBooking) => void;
-  cancelBooking: (id: string) => void;
+  addBooking: (data: NewBooking) => Promise<void>;
+  cancelBooking: (id: string) => Promise<void>;
   getBookingById: (id: string) => Booking | undefined;
 };
 
@@ -51,36 +51,33 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     loadBookings();
   }, []);
 
-  // Зберігаємо зміни у сховищі
-  useEffect(() => {
-    if (!isLoaded) return;
-    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(bookings)).catch((error) =>
-      console.warn("Failed to save bookings:", error),
-    );
-  }, [bookings, isLoaded]);
-
   // Додаємо нове бронювання
-  const addBooking = useCallback((data: NewBooking) => {
-    const newBooking: Booking = {
-      ...data,
-      id: Date.now().toString(),
-      createdAt: new Date().toISOString(),
-      status: "pending",
-    };
-    setBookings((prev) => [newBooking, ...prev]);
-  }, []);
+  const addBooking = useCallback(
+    async (data: NewBooking) => {
+      const newBooking: Booking = {
+        ...data,
+        id: Date.now().toString(),
+        createdAt: new Date().toISOString(),
+        status: "pending",
+      };
+      const updatedBookings = [newBooking, ...bookings];
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updatedBookings));
+      setBookings(updatedBookings);
+    },
+    [bookings],
+  );
 
   // Скасовуємо бронювання
-  const cancelBooking = useCallback((id: string) => {
-    setBookings((prev) =>
-      prev.map((booking) => {
-        if (booking.id === id) {
-          return { ...booking, status: "cancelled" };
-        }
-        return booking;
-      }),
-    );
-  }, []);
+  const cancelBooking = useCallback(
+    async (id: string) => {
+      const updatedBookings = bookings.map((booking) =>
+        booking.id === id ? { ...booking, status: "cancelled" as const } : booking,
+      );
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updatedBookings));
+      setBookings(updatedBookings);
+    },
+    [bookings],
+  );
 
   // Знаходимо бронювання за його ID
   const getBookingById = useCallback(

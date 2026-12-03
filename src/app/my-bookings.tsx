@@ -15,6 +15,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast from "react-native-toast-message";
 
 export default function MyBookings() {
   const insets = useSafeAreaInsets();
@@ -43,8 +44,16 @@ export default function MyBookings() {
   }
 
   const handleCancel = async (id: string) => {
-    cancelBooking(id);
-    setSelectedBookingId(null);
+    try {
+      await cancelBooking(id);
+      setSelectedBookingId(null);
+    } catch (error) {
+      Toast.show({
+        type: "error",
+        text1: "Failed to cancel booking",
+        text2: "Please try again.",
+      });
+    }
   };
 
   const bookingItem: ListRenderItem<Booking> = ({ item }) => (

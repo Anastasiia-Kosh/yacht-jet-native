@@ -6,6 +6,7 @@ import { Link, router } from "expo-router";
 import { useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast from "react-native-toast-message";
 
 export default function Profile() {
   const insets = useSafeAreaInsets();
@@ -40,7 +41,11 @@ export default function Profile() {
       setIsModalVisible(false);
       router.replace("/");
     } catch (error) {
-      console.warn("Failed to delete profile:", error);
+      Toast.show({
+        type: "error",
+        text1: "Failed to delete profile",
+        text2: "Please try again.",
+      });
     }
   };
 
