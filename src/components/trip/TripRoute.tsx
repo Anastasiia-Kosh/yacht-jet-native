@@ -9,7 +9,7 @@ import MapView from "react-native-maps";
 import {
   useAnimatedReaction,
   useSharedValue,
-  withTiming
+  withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 
@@ -73,13 +73,11 @@ export default function TripRoute({ itinerary }: TripRouteProps) {
 
   useEffect(() => {
     if (routeCoordinates.length < 2) return;
-
-    setVisibleCount(1);
     progress.value = 1;
     progress.value = withTiming(routeCoordinates.length, {
       duration: 5000,
     });
-  }, [routeCoordinates]);
+  }, [progress, routeCoordinates]);
 
   useAnimatedReaction(
     () => Math.floor(progress.value),

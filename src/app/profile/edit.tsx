@@ -26,7 +26,7 @@ export default function ProfileEdit() {
       setIsSaving(true);
       await saveProfile(data);
       router.replace("/profile");
-    } catch (error) {
+    } catch {
       Toast.show({
         type: "error",
         text1: "Failed to update profile",

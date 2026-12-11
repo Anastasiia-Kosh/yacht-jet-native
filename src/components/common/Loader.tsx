@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Animated, Easing, Image, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
+/* eslint-disable react-hooks/refs */
 export default function Loader() {
   const insets = useSafeAreaInsets();
 

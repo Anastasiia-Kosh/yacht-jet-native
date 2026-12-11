@@ -31,7 +31,7 @@ export default function BookingSuccessModal({
           <Text style={styles.message}>Thank you, {firstName}!</Text>
 
           <Text style={styles.description}>
-            Your booking request "{tripTitle}" has been received.
+            Your booking request &quot;{tripTitle}&quot; has been received.
           </Text>
           <Link href="/my-bookings" asChild>
             <Pressable style={styles.button} onPress={onClose}>

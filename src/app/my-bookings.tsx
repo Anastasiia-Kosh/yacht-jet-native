@@ -47,7 +47,7 @@ export default function MyBookings() {
     try {
       await cancelBooking(id);
       setSelectedBookingId(null);
-    } catch (error) {
+    } catch {
       Toast.show({
         type: "error",
         text1: "Failed to cancel booking",

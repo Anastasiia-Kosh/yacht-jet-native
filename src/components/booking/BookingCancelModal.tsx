@@ -34,7 +34,7 @@ export default function BookingCancelModal({
           </Text>
 
           <Text style={styles.description}>
-            Your booking request "{tripTitle}" will be cancelled.
+            Your booking request &quot;{tripTitle}&quot; will be cancelled.
           </Text>
           <View style={styles.buttonContainer}>
             <Pressable style={styles.buttonCancel} onPress={onCancel}>

@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { File, Paths } from "expo-file-system";
 import * as ImagePicker from "expo-image-picker";
 import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import {
   ActivityIndicator,
   Image,
@@ -29,7 +29,6 @@ export default function ProfileForm({ onSubmit, isSaving }: ProfileFormProps) {
     handleSubmit,
     formState: { errors },
     setValue,
-    watch,
   } = useForm<ProfileFormData>({
     resolver: zodResolver(profileSchema),
     mode: "onBlur",
@@ -43,7 +42,7 @@ export default function ProfileForm({ onSubmit, isSaving }: ProfileFormProps) {
     keyof ProfileFormData | null
   >(null);
 
-  const avatar = watch("avatar");
+  const avatar = useWatch({ control, name: "avatar" });
   const pickImage = async () => {
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
@@ -59,7 +58,7 @@ export default function ProfileForm({ onSubmit, isSaving }: ProfileFormProps) {
       const sourceFile = new File(imageUri);
       await sourceFile.copy(avatarFile);
       setValue("avatar", avatarFile.uri);
-    } catch (error) {
+    } catch {
       Toast.show({
         type: "error",
         text1: "Failed to load avatar",

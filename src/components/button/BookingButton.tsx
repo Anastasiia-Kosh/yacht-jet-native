@@ -1,7 +1,7 @@
 import { router } from "expo-router";
 import { useEffect, useRef } from "react";
 import { Animated, StyleSheet, Text, TouchableOpacity } from "react-native";
-
+/* eslint-disable react-hooks/refs */
 type BookingButtonProps = {
   tripId: string;
 };

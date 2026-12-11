@@ -2,9 +2,9 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useEffect } from "react";
 import { StyleSheet } from "react-native";
 import Animated, {
-    useAnimatedStyle,
-    useSharedValue,
-    withTiming,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
 } from "react-native-reanimated";
 
 type RouteMarkerProps = {
@@ -20,8 +20,9 @@ export default function RouteMarker({ isStart, isActive }: RouteMarkerProps) {
   }));
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/immutability
     scale.value = withTiming(1, { duration: 450 });
-  }, []);
+  }, [scale]);
 
   return (
     <Animated.View

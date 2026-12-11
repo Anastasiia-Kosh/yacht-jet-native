@@ -40,7 +40,7 @@ export default function Profile() {
       await deleteProfile();
       setIsModalVisible(false);
       router.replace("/");
-    } catch (error) {
+    } catch {
       Toast.show({
         type: "error",
         text1: "Failed to delete profile",

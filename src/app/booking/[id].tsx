@@ -59,7 +59,7 @@ export default function Booking() {
       await addBooking(newBooking);
       setFirstName(data.firstName);
       setIsModalVisible(true);
-    } catch (error) {
+    } catch {
       Toast.show({
         type: "error",
         text1: "Failed to save booking",

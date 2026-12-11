@@ -53,7 +53,9 @@ export default function ScrollSection({
     <Animated.View
       style={animatedStyle}
       onLayout={(event) => {
+        // eslint-disable-next-line react-hooks/immutability
         sectionY.value = event.nativeEvent.layout.y;
+        // eslint-disable-next-line react-hooks/immutability
         isMeasured.value = true;
       }}
     >

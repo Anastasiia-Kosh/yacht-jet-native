@@ -50,16 +50,20 @@ export default function TripCard({
     } else {
       scale.value = withSpring(0.91);
     }
-  }, [position]);
+  }, [position, scale]);
 
   const panGesture = usePanGesture({
     onUpdate: (event) => {
+       
       translateY.value = Math.max(0, event.translationY);
+      // eslint-disable-next-line react-hooks/immutability
       scale.value = Math.max(0.82, 1 - event.translationY / 2000);
     },
     onFinalize: () => {
       if (translateY.value < 150) {
+         
         translateY.value = withSpring(0);
+        // eslint-disable-next-line react-hooks/immutability
         scale.value = withSpring(1);
       } else {
         translateY.value = withTiming(700, { duration: 400 }, (finished) => {

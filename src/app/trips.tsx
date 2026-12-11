@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 export default function Trips() {
   const insets = useSafeAreaInsets();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   const favoriteTranslateX = useSharedValue(0);
   const favoriteTranslateY = useSharedValue(0);
   const profileTranslateX = useSharedValue(0);
@@ -58,23 +59,37 @@ export default function Trips() {
   });
   const closeMenu = () => {
     setIsMenuOpen(false);
+    // eslint-disable-next-line react-hooks/immutability
     favoriteTranslateX.value = withSpring(0);
+    // eslint-disable-next-line react-hooks/immutability
     favoriteTranslateY.value = withSpring(0);
+    // eslint-disable-next-line react-hooks/immutability
     profileTranslateX.value = withSpring(0);
+    // eslint-disable-next-line react-hooks/immutability
     profileTranslateY.value = withSpring(0);
+    // eslint-disable-next-line react-hooks/immutability
     bookingsTranslateX.value = withSpring(0);
+    // eslint-disable-next-line react-hooks/immutability
     bookingsTranslateY.value = withSpring(0);
+    // eslint-disable-next-line react-hooks/immutability
     menuRotation.value = withSpring(0);
   };
   const toggleMenu = () => {
     if (isMenuOpen === false) {
       setIsMenuOpen(true);
+      // eslint-disable-next-line react-hooks/immutability
       favoriteTranslateX.value = withSpring(0);
+      // eslint-disable-next-line react-hooks/immutability
       favoriteTranslateY.value = withSpring(60);
+      // eslint-disable-next-line react-hooks/immutability
       profileTranslateX.value = withSpring(-60);
+      // eslint-disable-next-line react-hooks/immutability
       profileTranslateY.value = withSpring(0);
+      // eslint-disable-next-line react-hooks/immutability
       bookingsTranslateX.value = withSpring(-45);
+      // eslint-disable-next-line react-hooks/immutability
       bookingsTranslateY.value = withSpring(45);
+      // eslint-disable-next-line react-hooks/immutability
       menuRotation.value = withSpring(1);
     } else {
       closeMenu();
