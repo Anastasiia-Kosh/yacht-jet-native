@@ -72,6 +72,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 16,
     lineHeight: 24,
+    maxWidth: 280,
   },
   subtitleLogo: {
     fontFamily: "LoraSemiBoldItalic",
