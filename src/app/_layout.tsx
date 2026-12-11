@@ -87,13 +87,13 @@ const styles = StyleSheet.create({
     fontFamily: "LoraRegular",
     fontSize: 16,
     color: "#102A43",
-    alignItems: "center",
+    textAlign: "center",
   },
 
   toastMessage: {
     fontFamily: "LoraRegular",
     fontSize: 14,
     color: "#486581",
-    alignItems: "center",
+    textAlign: "center",
   },
 });

@@ -1,7 +1,7 @@
 import { useBooking } from "@/context/BookingContext";
 import { useFavorites } from "@/context/FavoritesContext";
 import { useProfile } from "@/context/ProfileContext";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import Loader from "./Loader";
 
 type AppLoaderGateProps = {

@@ -15,6 +15,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import Toast from "react-native-toast-message";
 
 type ProfileFormProps = {
   onSubmit: (data: ProfileFormData) => void;
@@ -44,19 +45,27 @@ export default function ProfileForm({ onSubmit, isSaving }: ProfileFormProps) {
 
   const avatar = watch("avatar");
   const pickImage = async () => {
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ["images"],
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 1,
-    });
-    if (result.canceled) return;
-    const imageUri = result.assets[0].uri;
-    const fileName = `avatar-${Date.now()}.jpg`;
-    const avatarFile = new File(Paths.document, fileName);
-    const sourceFile = new File(imageUri);
-    await sourceFile.copy(avatarFile);
-    setValue("avatar", avatarFile.uri);
+    try {
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ["images"],
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 1,
+      });
+      if (result.canceled) return;
+      const imageUri = result.assets[0].uri;
+      const fileName = `avatar-${Date.now()}.jpg`;
+      const avatarFile = new File(Paths.document, fileName);
+      const sourceFile = new File(imageUri);
+      await sourceFile.copy(avatarFile);
+      setValue("avatar", avatarFile.uri);
+    } catch (error) {
+      Toast.show({
+        type: "error",
+        text1: "Failed to load avatar",
+        text2: "Please try again.",
+      });
+    }
   };
 
   return (
