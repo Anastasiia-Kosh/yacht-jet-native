@@ -1,56 +1,122 @@
-# Welcome to your Expo app 👋
+# YachtJet
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+YachtJet is a mobile yacht-trip booking application built with React Native and Expo.
 
-## Get started
+It allows users to explore sailing destinations, view detailed trip information, follow interactive itineraries, save favorite trips, manage a local profile, and create or cancel bookings.
 
-1. Install dependencies
+![YachtJet app preview](./assets/ReadMe.webp)
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- React Native
+- Expo SDK 58
+- React 19
+- TypeScript
+- Expo Router
+- React Context API
+- AsyncStorage
+- React Hook Form
+- Zod
+- React Native Maps
+- React Native Reanimated
+- React Native Gesture Handler
+- Expo Image Picker
+- React Native Calendars
+- React Native Toast Message
+- Lora (Google Fonts)
 
-   ```bash
-   npx expo start
-   ```
+## Features
 
-In the output, you'll find options to open the app in a
+- Yacht trip catalog with animated card navigation
+- Detailed trip pages with descriptions and yacht information
+- Image galleries
+- Customer reviews and ratings
+- Interactive itinerary map with route markers and animated route drawing
+- Day-by-day itinerary navigation
+- Booking form with date and guest selection
+- Booking history with booking details and cancellation
+- Favorites management
+- User profile editing
+- Profile avatar selection and local image storage
+- Form validation with React Hook Form and Zod
+- Persistent local data storage with AsyncStorage
+- Global loading screen while saved data is being loaded
+- Toast notifications for operation errors
+- Custom confirmation and success modals
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Architecture
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+YachtJet is a frontend-only application. It does not use a backend or an external booking service.
 
-## Get a fresh project
+The app uses Expo Router for navigation and React Context for shared application state. Profile information, favorite trip IDs, and bookings are stored locally with AsyncStorage.
 
-When you're ready, run:
+Zod schemas are used to validate form data and persisted profile and booking data.
 
-```bash
-npm run reset-project
+```text
+Expo Router
+    ↓
+Screens and reusable components
+    ↓
+React Context providers
+    ↓
+AsyncStorage
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Trip catalog content, itinerary details, and customer reviews are provided as static demo data.
 
-### Other setup steps
+## Local Setup
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### 1. Install dependencies
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### 2. Start the development server
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx expo start
+```
 
-## Join the community
+Use the Expo CLI options to open the app on an Android or iOS device, emulator, or simulator. Some native features, including the interactive map, require a compatible development environment.
 
-Join our community of developers creating universal apps.
+## Scripts
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm start       # start the Expo development server
+npm run android # start the app on Android
+npm run ios     # start the app on iOS
+npm run web     # start the web version
+npm run lint    # run Expo lint
+```
+
+## Project Structure
+
+```text
+src/
+├── app/          # Expo Router screens and navigation
+├── components/   # reusable UI components
+│   ├── booking/  # booking forms and modals
+│   ├── common/   # shared components and loading UI
+│   ├── map/      # itinerary map and route components
+│   ├── profile/  # profile form and modals
+│   └── trip/     # trip cards and detail sections
+├── context/      # profile, favorites, and booking state
+├── data/         # static trip and icon data
+├── schemas/      # Zod validation schemas
+└── types/        # TypeScript types
+
+assets/
+└── images/       # app, profile, trip, gallery, and review images
+
+app.json          # Expo app configuration
+eas.json          # EAS Build profiles
+package.json      # dependencies and scripts
+tsconfig.json     # TypeScript configuration
+```
+
+## Notes
+
+- This project is a local demo: bookings are saved on the device and are not sent to a yacht operator.
+- Profile information, favorites, and booking history are stored on the device.
+- Trip descriptions, itineraries, and reviews are sample content.
